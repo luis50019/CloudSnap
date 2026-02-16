@@ -1,4 +1,4 @@
-# 📸 VisioStack
+# 📸 CloudSnap
 
 Aplicación móvil desarrollada en React Native que permite capturar imágenes, subirlas automáticamente a Cloudinary y almacenar su URL en Supabase.
 
