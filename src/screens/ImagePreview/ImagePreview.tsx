@@ -30,12 +30,10 @@ export default function ImagePreviewScreen() {
         resizeMode="contain"
       />
 
-      {/* ❌ Cerrar */}
       <Pressable style={styles.closeButton} onPress={() => navigation.goBack()}>
         <MaterialIcons name="close" size={28} color="#fff" />
       </Pressable>
 
-      {/* ⬅️ ➡️ Controles inferiores */}
       <View style={styles.controls}>
         <Pressable onPress={goPrev} disabled={currentIndex === 0}>
           <MaterialIcons

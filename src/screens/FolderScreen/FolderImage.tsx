@@ -1,6 +1,7 @@
 import { View, FlatList, Image, Pressable, StyleSheet, Dimensions } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
+import { useNavigate } from "../../shared/hooks/useNavigate";
 
 const { width } = Dimensions.get("window");
 const GAP = 4;
@@ -13,6 +14,7 @@ interface Props {
 
 export default function FolderImage({ images }: Props) {
   const navigation = useNavigation();
+  const { navigateTo } = useNavigate();
   return (
     <View style={styles.container}>
       <FlatList
@@ -29,7 +31,7 @@ export default function FolderImage({ images }: Props) {
           </Pressable>
         )}
       />
-      <Pressable style={styles.fab}>
+      <Pressable onPress={()=>navigateTo("Camara")} style={styles.fab}>
         <MaterialIcons name="photo-camera" size={28} color="#000" />
       </Pressable>
     </View>
