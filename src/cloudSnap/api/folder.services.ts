@@ -27,11 +27,14 @@ export const InsertFolder = async (folderName: string): Promise<string> => {
   return data;
 };
 
-export const getAllFolders = async (id_user:string): Promise<Folder[] | null> => {
-
-  if(!supabase) throw new Error("Supabase no está inicializado");
-  const { data, error } = await supabase.rpc("get_folders",{p_user_id:id_user});
- if (error) {
+export const getAllFolders = async (
+  id_user: string,
+): Promise<Folder[] | null> => {
+  if (!supabase) throw new Error("Supabase no está inicializado");
+  const { data, error } = await supabase.rpc("get_folders", {
+    p_user_id: id_user,
+  });
+  if (error) {
     console.log("Supabase error:", error);
 
     if (error.code === "23505") {
@@ -42,5 +45,4 @@ export const getAllFolders = async (id_user:string): Promise<Folder[] | null> =>
   }
 
   return data;
-
-}
+};

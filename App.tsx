@@ -1,6 +1,6 @@
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import AppNavigator from './src/app/navigations/AppNavigator';
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import AppNavigator from "./src/app/navigations/AppNavigator";
 
 export default function App() {
   return (

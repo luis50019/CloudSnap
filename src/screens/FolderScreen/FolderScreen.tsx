@@ -1,33 +1,26 @@
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styleFolderScreen } from "./FolderScreen.style";
+import { usePhotos } from "../../cloudSnap/hooks/usePhotos.ts";
 import HeaderFolder from "../../shared/components/layout/headers/headerFolder/HeaderFolder";
 import FolderEmpty from "./FolderEmpty";
 import FolderImage from "./FolderImage";
-const images = [
-  "https://picsum.photos/300?1",
-  "https://picsum.photos/300?2",
-  "https://picsum.photos/300?3",
-  "https://picsum.photos/300?4",
-  "https://picsum.photos/300?5",
-  "https://picsum.photos/300?6",
-  "https://picsum.photos/300?7",
-  "https://picsum.photos/300?8",
-  "https://picsum.photos/300?9",
-];
+
+import { useContextCloudSnap } from "../../core/context/ContextCloudSnap.tsx";
+
 export default function FolderScreen() {
+  const { folder } = useContextCloudSnap();
+  const { images } = usePhotos();
+
   return (
     <SafeAreaView style={styleFolderScreen.container}>
-      <HeaderFolder totalPhotos={images.length} title="Teoria de investigacion"/>
-      {
-        images.length == 0 ? (
-          <>
-            <FolderEmpty />
-          </>
-        ) : (
-          <FolderImage images={images}/>
-        )
-
-      }
+      <HeaderFolder totalPhotos={images.length} title={folder.name_folder} />
+      {images?.length == 0 ? (
+        <>
+          <FolderEmpty />
+        </>
+      ) : (
+        <FolderImage images={images} />
+      )}
     </SafeAreaView>
   );
 }

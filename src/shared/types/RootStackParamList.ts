@@ -7,7 +7,8 @@ export type RootStackParamList = {
   Folder: undefined;
   Login: undefined;
   Register: undefined;
-}
+};
 
 export type AppNavigation = NativeStackNavigationProp<RootStackParamList>;
 export type RouteName = keyof RootStackParamList;
+

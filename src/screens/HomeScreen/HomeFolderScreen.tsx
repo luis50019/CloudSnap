@@ -11,16 +11,21 @@ import { useContextCloudSnap } from "../../core/context/ContextCloudSnap";
 export default function HomeFoldersScreen() {
   const [modalVisible, setModalVisible] = useState(false);
   const [folderName, setFolderName] = useState("");
-  const {createFolder} = useFolder()
+  const { createFolder } = useFolder();
   const { folders } = useContextCloudSnap();
 
   return (
     <SafeAreaView style={stylesHomeFolder.container}>
-      
-      <HeaderTittle title="Carpetas" subtitle="Organiza tu recuerdos"/>
-      <ListFolders folders={folders}/>
-      <FloatingButton handlerClick={()=>setModalVisible(true)}/>
-      <ModalFolder handleCreateFolder={createFolder} folderName={folderName} setFolderName={setFolderName}   setModalVisible={setModalVisible} modalVisible={modalVisible} />
+      <HeaderTittle title="Carpetas" subtitle="Organiza tu recuerdos" />
+      <ListFolders folders={folders} />
+      <FloatingButton handlerClick={() => setModalVisible(true)} />
+      <ModalFolder
+        handleCreateFolder={createFolder}
+        folderName={folderName}
+        setFolderName={setFolderName}
+        setModalVisible={setModalVisible}
+        modalVisible={modalVisible}
+      />
     </SafeAreaView>
   );
 }

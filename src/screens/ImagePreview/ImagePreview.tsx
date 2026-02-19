@@ -25,7 +25,7 @@ export default function ImagePreviewScreen() {
   return (
     <View style={styles.container}>
       <Image
-        source={{ uri: images[currentIndex] }}
+        source={{ uri: images[currentIndex].image_url }}
         style={styles.image}
         resizeMode="contain"
       />
@@ -54,9 +54,7 @@ export default function ImagePreviewScreen() {
           <MaterialIcons
             name="arrow-forward-ios"
             size={28}
-            color={
-              currentIndex === images.length - 1 ? "#555" : "#fff"
-            }
+            color={currentIndex === images.length - 1 ? "#555" : "#fff"}
           />
         </Pressable>
       </View>

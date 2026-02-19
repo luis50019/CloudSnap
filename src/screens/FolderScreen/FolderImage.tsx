@@ -1,7 +1,15 @@
-import { View, FlatList, Image, Pressable, StyleSheet, Dimensions } from "react-native";
+import {
+  View,
+  FlatList,
+  Image,
+  Pressable,
+  StyleSheet,
+  Dimensions,
+} from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useNavigate } from "../../shared/hooks/useNavigate";
+import { IPhotos } from "../../cloudSnap/hooks/usePhotos.ts";
 
 const { width } = Dimensions.get("window");
 const GAP = 4;
@@ -9,7 +17,7 @@ const NUM_COLUMNS = 3;
 const ITEM_SIZE = (width - GAP * (NUM_COLUMNS + 1)) / NUM_COLUMNS;
 
 interface Props {
-  images: string[];
+  images: IPhotos[];
 }
 
 export default function FolderImage({ images }: Props) {
@@ -22,16 +30,18 @@ export default function FolderImage({ images }: Props) {
         numColumns={NUM_COLUMNS}
         keyExtractor={(item) => item}
         contentContainerStyle={styles.list}
-        renderItem={({ item,index }) => (
+        renderItem={({ item, index }) => (
           <Pressable
-            onPress={() => navigation.navigate("ImagePreview", { images: images,index })}
+            onPress={() =>
+              navigation.navigate("ImagePreview", { images: images, index })
+            }
             style={styles.item}
           >
-            <Image source={{ uri: item }} style={styles.image} />
+            <Image source={{ uri: item.image_url }} style={styles.image} />
           </Pressable>
         )}
       />
-      <Pressable onPress={()=>navigateTo("Camara")} style={styles.fab}>
+      <Pressable onPress={() => navigateTo("Camara")} style={styles.fab}>
         <MaterialIcons name="photo-camera" size={28} color="#000" />
       </Pressable>
     </View>
